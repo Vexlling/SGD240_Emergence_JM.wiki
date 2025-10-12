@@ -5,8 +5,8 @@
 
 <h3>Stats</h3>
 
-**Engine:** <em>UE5</em> <br>
-**Language:** <em>C++</em> <br>
+**Engine:** <em>Unity - 2022.3.62f1 LTS</em> <br>
+**Language:** <em>C#</em> <br>
 **Pathfinding Algorithm:** <em>A*</em> <br>
 **Decision Making System:** <em>Utility AI</em> <br>
 
