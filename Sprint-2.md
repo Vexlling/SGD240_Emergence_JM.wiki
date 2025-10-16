@@ -33,26 +33,78 @@ The solution is quite obvious to me now, but with that I can later implement som
 
 ## Spawn Over Time
 
+
 <br>
 
 ## Utility AI Framework
 
  <br>
 
+unitmanager to store all the world positions of the intractable prefabs
+npc controller to act as the hub / preferences
+trackers to track all the values for scoring
+utility ai to to take those values and calculate scores to dictate the actions
+
+actions to store all the possible actions and what to execute once selected
+should probably throw a few crroutines in there so even once an action is executed, the decison could still change on the whim.
+
+like eat closest, but on the way to the closest something else comes closer, so redirecting to that instead.
+
+Unit manger in scene to be the main parent
+All creatures need the ability to do the exact same things
+Utility Ai, Trackers, Actions, Npc Controller
+Mostly just notes, still trying to figure it out, foractions wasn’tsure about case/while loops
+
+Attached spanwer and preafb creatures to unit manager so could use get component or get parents instead of having to use find object of type which is quite ineffecient
+
+
+I wanted to intelligencly code it so you could drag and drop what ever into the desired and will eat slot.
+
 ## Personality Factors
+
+perosnality slider in the inspector that you coulD ALSO make random, small and simple. how it works is by producing a random value which could then be used in the calcualtions of the utiltiy scores. hence why its stored in the utiltuy Ai script for easy access. done in a way so you could make everything have the exact same value for debugging or for each prefab to be completly random.
 
  <br>
 
 ## Implementing A* Pathfinding
 attempting to implementing A* Pathfinding and invidual bfs pathfinding
 
+issues encountered failing to implemtn mutiple times, issues probaly.
+
+[Heuristics](https://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html)
+
+function heuristic(node) options =
+
+**Manhattan Distance:** <br>
+- dx = abs(node.x - goal.x)  <br>
+- dy = abs(node.y - goal.y)  <br>
+   - return D * (dx + dy)  <br>
+<br>
+
+**Chebyshev Distance:** <br>
+- dx = abs(node.x - goal.x) <br>
+- dy = abs(node.y - goal.y) <br>
+   - return D * (dx + dy) + (D2 - 2 * D) * min(dx, dy) <br>
+<br>
+
+**Euclidean Distance:** <br>
+- dx = abs(node.x - goal.x) <br>
+- dy = abs(node.y - goal.y) <br>
+   - return D * sqrt(dx * dx + dy * dy) <br>
+<br>
+
 visual communicatin path will probably have to be scrapped when mutiple creature prefabs are introduced
 
  <br>
 
 ## Reflection
-What I wanted to get done but didn't
-What I want to improve on or change
-What I want to focus on next
+- What I wanted to get done but didn't <br>
+Implement A* Pathfinding, Have the basic Utility Ai up and running. 
 
-things i want to fix that arn't necessary, Implement A*, movement not to brush corners with blocked tiles.
+- What I want to improve on or change <br>
+i'm going to have to make the decision to leave a* alone, until everything else is up and running, because it's just a time sink, and in this case just optimization. I small tweak i'd like to make if time allows is fixing the movement of brushing against the corners of blocked tiles. wouln't really fix anything except visuals.
+
+- What I want to focus on next <br>
+just get the basic utiltiy Ai up and working with mutliple creatures then move into the factors that could acutally create emrgence, like the personality factors.
+
+I kept trying to came at all this from a stand point of modulairty and flexability, have evrything set up so you could use any prefab and it should all run smoothly, which took quite a bit of time, when instead i should have gotten everything into a working state, b
