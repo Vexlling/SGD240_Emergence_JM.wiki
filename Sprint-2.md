@@ -33,43 +33,37 @@ The solution is quite obvious to me now, but with that I can later implement som
 
 ## Spawn Over Time
 
+In the available tiles of the grid what ever is assigned to the spawner, spawn that prefab until hitting the max population. Currently only assigned to the spores, but could be used for creature prefabs too.
 
 <br>
 
 ## Utility AI Framework
 
+Framework: 
  <br>
+- **UnitManager** to store all the world positions of the intractable prefabs.  <br>
+- **NpcController** to act as the hub / preferences.  <br>
+- **Trackers** to track all the values for scoring.  <br>
+- **UtilityAI** to to take those values and calculate scores to select the most appropriate action at that moment in time.  <br>
+- **Actions** to store all the possible actions and what to execute once selected.  <br>
 
-unitmanager to store all the world positions of the intractable prefabs
-npc controller to act as the hub / preferences
-trackers to track all the values for scoring
-utility ai to to take those values and calculate scores to dictate the actions
+*Should probably throw a few StartCoroutines in there so even once an action is executed, the decision could still change on the whim. Like eat closest, but on the way to the closest something else comes closer, so redirecting to that instead.*
 
-actions to store all the possible actions and what to execute once selected
-should probably throw a few crroutines in there so even once an action is executed, the decison could still change on the whim.
+Unfortunately most are just in a state of notes and random variables, still trying to figure it out, for instance wasn’t sure whether using cases/while loops was the best option of going about executing actions.  <br>
 
-like eat closest, but on the way to the closest something else comes closer, so redirecting to that instead.
+Attached Spawner script and prefab creatures to unit manager so GetComponent and GetComponentInParent could be used instead of having to use FindObjectOfType which is quite inefficient.  <br>
 
-Unit manger in scene to be the main parent
-All creatures need the ability to do the exact same things
-Utility Ai, Trackers, Actions, Npc Controller
-Mostly just notes, still trying to figure it out, foractions wasn’tsure about case/while loops
+I wanted to code it so you could drag and drop what ever into the desired and will eat slot.
 
-Attached spanwer and preafb creatures to unit manager so could use get component or get parents instead of having to use find object of type which is quite ineffecient
-
-
-I wanted to intelligencly code it so you could drag and drop what ever into the desired and will eat slot.
+ <br>
 
 ## Personality Factors
 
-perosnality slider in the inspector that you coulD ALSO make random, small and simple. how it works is by producing a random value which could then be used in the calcualtions of the utiltiy scores. hence why its stored in the utiltuy Ai script for easy access. done in a way so you could make everything have the exact same value for debugging or for each prefab to be completly random.
-
+Personality interface with sliders in the inspector that allow you to control how intimating or brave a creature is. Small and simple to implement. How it works is by producing a random value which could then be used in the calculations of the utility scores. Hence why its stored in the utility Ai script for easy access. done in a way so you could make everything have the exact same value for debugging or for each prefab to be completely random.
+Unnecessary at this stage, if the core is not there.
  <br>
 
 ## Implementing A* Pathfinding
-attempting to implementing A* Pathfinding and invidual bfs pathfinding
-
-issues encountered failing to implemtn mutiple times, issues probaly.
 
 [Heuristics](https://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html)
 
@@ -93,18 +87,20 @@ function heuristic(node) options =
    - return D * sqrt(dx * dx + dy * dy) <br>
 <br>
 
-visual communicatin path will probably have to be scrapped when mutiple creature prefabs are introduced
 
+Numerous attempts to implementing A* pathfinding, but to no success. In the end just had to modify the existing Breadth First Search pathfinder to work on an individual level along with being able to target and travel towards spores.
+
+Visual communication path will probably have to be scrapped when multiple creature prefabs are in scene, since the pathfinders are now individual.
  <br>
 
 ## Reflection
 - What I wanted to get done but didn't <br>
-Implement A* Pathfinding, Have the basic Utility Ai up and running. 
+Implement A* Pathfinding, have the basic utility Ai up and running. 
 
 - What I want to improve on or change <br>
-i'm going to have to make the decision to leave a* alone, until everything else is up and running, because it's just a time sink, and in this case just optimization. I small tweak i'd like to make if time allows is fixing the movement of brushing against the corners of blocked tiles. wouln't really fix anything except visuals.
+I'm going to have to make the decision to leave A* alone, until everything else is up and running, because it's just a time sink and in this case just optimization. A small tweak I'd like to make if time allows is fixing the movement of brushing against the corners of blocked tiles. Wouldn't really fix anything except visuals.
 
 - What I want to focus on next <br>
-just get the basic utiltiy Ai up and working with mutliple creatures then move into the factors that could acutally create emrgence, like the personality factors.
+just get the basic utility Ai up and working with multiple creatures then move into the factors that could actually create emergence, like the personality factors.
 
-I kept trying to came at all this from a stand point of modulairty and flexability, have evrything set up so you could use any prefab and it should all run smoothly, which took quite a bit of time, when instead i should have gotten everything into a working state, b
+I kept trying to came at all this from a stand point of modularity and flexibility, have everything set up so you could use any prefab and it should all run smoothly, which took quite a bit of time, when instead S should have gotten everything into a working state.
