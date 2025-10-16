@@ -65,6 +65,8 @@ Unnecessary at this stage, if the core is not there.
 
 ## Implementing A* Pathfinding
 
+
+[A* Algorithm Outline](https://www.redblobgames.com/pathfinding/a-star/introduction.html)
 [Heuristics](https://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html)
 
 function heuristic(node) options =
@@ -103,4 +105,4 @@ I'm going to have to make the decision to leave A* alone, until everything else 
 - What I want to focus on next <br>
 just get the basic utility Ai up and working with multiple creatures then move into the factors that could actually create emergence, like the personality factors.
 
-I kept trying to came at all this from a stand point of modularity and flexibility, have everything set up so you could use any prefab and it should all run smoothly, which took quite a bit of time, when instead S should have gotten everything into a working state.
+I kept trying to came at all this from a stand point of modularity and flexibility, have everything set up so you could use any prefab and it should all run smoothly, which took quite a bit of time, when instead I should have gotten everything into a working state.
